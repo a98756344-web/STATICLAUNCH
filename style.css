@@ -1,0 +1,94 @@
+* {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent; /* Scoate chenarul urât la atingere pe mobil */
+}
+
+body {
+    /* Împiedică mișcările ciudate de bounce pe iOS */
+    position: fixed;
+    width: 100%;
+    height: 100%;
+}
+
+/* Efecte de sticlă super-rotunjite */
+.nav-glass {
+    background: rgba(11, 16, 27, 0.5);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 100px; /* Formă perfect oală/pastilă */
+}
+
+.panel-glass {
+    background: rgba(10, 15, 26, 0.65);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: 32px;
+}
+
+.preview-glass {
+    background: rgba(6, 9, 16, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    border-radius: 28px;
+}
+
+/* Blobs de fundal - optimizați să nu consume baterie sau să scadă FPS-ul pe mobil */
+.blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.08;
+    z-index: 0;
+    transform: translate3d(0,0,0); /* Forțează accelerarea hardware (smooth) */
+}
+.blob-1 {
+    width: 300px;
+    height: 300px;
+    background: #00f2fe;
+    top: -5%;
+    left: -10%;
+}
+.blob-2 {
+    width: 350px;
+    height: 350px;
+    background: #7928ca;
+    bottom: -10%;
+    right: -10%;
+}
+
+/* Butoane premium complet rotunjite */
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+    color: #04060a;
+    font-weight: 600;
+    padding: 0.85rem 1.75rem;
+    border-radius: 100px;
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
+    box-shadow: 0 8px 20px -4px rgba(0, 242, 254, 0.3);
+    cursor: pointer;
+}
+/* Efect la apăsare pe mobil (în loc de hover) */
+.btn-primary:active {
+    transform: scale(0.96);
+    background: linear-gradient(135deg, #00d8e4 0%, #439ae0 100%);
+}
+
+/* Input rotunjit, fără margini rigide */
+.input-field {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 20px;
+    padding: 0.95rem 1.2rem;
+    color: #fff;
+    outline: none;
+    font-size: 16px; /* Împiedică auto-zoom-ul pe iPhone când dai click în câmp */
+    transition: border-color 0.3s ease;
+}
+.input-field:focus {
+    border-color: rgba(0, 242, 254, 0.4);
+}
