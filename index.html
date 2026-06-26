@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>StaticLaunch AI Studio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-[#070a12] text-gray-200 min-h-screen overflow-x-hidden flex flex-col justify-between antialiased">
+
+    <div class="absolute inset-0 overflow-hidden pointer-events-none z-0">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <div id="login-screen" class="fixed inset-0 z-50 flex items-center justify-center p-4 transition-all duration-500 ease-out">
+        <div class="panel-glass w-full max-w-md p-8 flex flex-col justify-between text-center relative shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
+            <div>
+                <div class="w-12 h-12 bg-cyan-500/20 rounded-full mx-auto mb-6 flex items-center justify-center border border-cyan-500/30">
+                    <div class="w-3 h-3 bg-cyan-400 rounded-full shadow-[0_0_10px_#22d3ee]"></div>
+                </div>
+                <h1 class="text-3xl font-bold tracking-tight mb-2 bg-gradient-to-r from-white via-gray-200 to-gray-500 bg-clip-text text-transparent">StaticLaunch</h1>
+                <p class="text-sm text-gray-400 mb-8">Introdu adresa de email pentru a accesa studioul tău 3D.</p>
+                
+                <div class="space-y-4 text-left">
+                    <div>
+                        <label class="text-xs font-semibold uppercase tracking-wider text-gray-500 pl-4 block mb-2">Adresă Email</label>
+                        <input type="email" id="login-email" placeholder="nume@exemplu.com" class="input-field">
+                    </div>
+                </div>
+            </div>
+            
+            <button class="btn-primary w-full justify-center mt-8" onclick="handleLogin()">
+                <span>Intră în Studio</span>
+                <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+            </button>
+        </div>
+    </div>
+
+    <div id="studio-screen" class="opacity-0 pointer-events-none hidden transition-all duration-500 ease-out flex flex-col flex-grow w-full">
+        
+        <header class="w-full max-w-7xl mx-auto px-4 pt-4 md:pt-6 z-10">
+            <div class="nav-glass px-5 py-3 md:px-8 md:py-4 flex justify-between items-center">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-3 h-3 bg-cyan-400 rounded-full shadow-[0_0_10px_#22d3ee]"></div>
+                    <span class="font-bold tracking-wider text-lg bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent">StaticLaunch.ai</span>
+                </div>
+                <div>
+                    <button class="btn-primary text-xs md:text-sm !py-2 !px-5" onclick="deployToGithub()">Deploy</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="w-full max-w-7xl mx-auto px-4 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 z-10 flex-grow items-stretch">
+            
+            <section class="lg:col-span-4 panel-glass p-5 md:p-6 flex flex-col justify-between min-h-[320px] lg:min-h-0">
+                <div>
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="text-[10px] font-bold uppercase tracking-widest bg-cyan-500/10 text-cyan-400 px-2.5 py-0.5 rounded-full">AI Co-Pilot</span>
+                    </div>
+                    <h2 class="text-xl md:text-2xl font-bold mb-1.5">Ce vrei să construim?</h2>
+                    <p class="text-xs text-gray-400 mb-4">AI-ul va genera codul curat și designul fluid instant.</p>
+                    
+                    <textarea id="ai-prompt" placeholder="Ex: Portofoliu minimalist, colțuri rotunjite, temă dark..." class="input-field h-28 md:h-36 resize-none text-sm"></textarea>
+                </div>
+                
+                <button class="btn-primary w-full justify-center mt-4 touch-manipulation" onclick="generateMagic()">
+                    <span>Generează Proiectul</span>
+                </button>
+            </section>
+
+            <section class="lg:col-span-8 flex flex-col gap-3 min-h-[380px] lg:min-h-0">
+                <div class="flex justify-between items-center px-2">
+                    <div class="flex gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-red-500/30"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-yellow-500/30"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-green-500/30"></span>
+                    </div>
+                    <div id="preview-status" class="text-[10px] text-gray-400 font-medium bg-white/5 px-3 py-1 rounded-full backdrop-blur-md">Live Preview</div>
+                </div>
+
+                <div class="preview-glass flex-grow overflow-hidden relative shadow-[0_20px_40px_rgba(0,0,0,0.6)]">
+                    <iframe id="live-preview" srcdoc="<style>body{background:#070a12; color:#4b5563; font-family:sans-serif; display:flex; justify-content:center; align-items:center; height:85vh; margin:0; text-align:center; font-size:14px; padding:20px;}</style><div>Scrie o idee în stânga și apasă pe buton...</div>" class="w-full h-full border-none"></iframe>
+                </div>
+            </section>
+        </main>
+
+        <footer class="w-full text-center py-3 text-[10px] text-gray-600 z-10">
+            StaticLaunch Studio • Gata pentru GitHub Pages
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
